@@ -1,0 +1,35 @@
+{
+  "title": "示例：山雾晨行",
+  "output_mode": "score",
+  "language": "zh",
+  "genre": {
+    "primary": "新民族风",
+    "secondary": ["Pop", "Ambient"],
+    "bpm": 84,
+    "mood": ["宁静", "辽阔"]
+  },
+  "instruments": {
+    "primary": ["笛", "古筝", "钢琴"],
+    "support": ["大提琴", "竖琴"],
+    "rationale": "笛承担清晨山雾意象，古筝走五声分解，钢琴与大提琴铺底"
+  },
+  "vocal": {
+    "gender": "female",
+    "register": "Female Soprano",
+    "timbre": "清亮通透，轻气声",
+    "key": "F",
+    "kmode": "Major",
+    "note": "配乐模式不生成人声，声部信息用于曲谱与后续演唱"
+  },
+  "structure": ["intro", "verse", "verse", "chorus", "inst", "chorus", "outro"],
+  "duration_seconds": 120,
+  "lyrics": "[intro]\n山雾未散\n\n[verse]\n走过清晨的石桥\n风把笛声轻轻吹高\n\n[verse]\n远山藏着旧年号\n一步一影向云梢\n\n[chorus]\n天光落在肩上\n心随流水长\n\n[inst]\n\n[chorus]\n天光落在肩上\n路向远山旁\n\n[outro]\n雾散，人未归",
+  "originality": {
+    "avoid_named_artists": true,
+    "original_statement": true,
+    "reference_library": "",
+    "threshold_percent": 5,
+    "threshold_note": "生成前无法测量全网重合率，仅做提示词规避与曲库粗筛"
+  },
+  "sources": []
+}
