@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#101827"/>
+
+  <g fill="none" stroke="#5B6B82" stroke-width="4" stroke-linecap="round" opacity="0.6">
+    <line x1="104" y1="180" x2="408" y2="180"/>
+    <line x1="104" y1="240" x2="408" y2="240"/>
+    <line x1="104" y1="300" x2="408" y2="300"/>
+    <line x1="104" y1="360" x2="408" y2="360"/>
+  </g>
+
+  <g transform="rotate(-12 256 256)" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M198 150 C 250 132 306 118 372 132 L 372 182 C 306 168 250 182 198 200 Z"/>
+    <line x1="190" y1="176" x2="190" y2="342"/>
+    <line x1="364" y1="158" x2="364" y2="324"/>
+    <ellipse cx="150" cy="346" rx="54" ry="40" transform="rotate(-18 150 346)"/>
+    <ellipse cx="324" cy="328" rx="54" ry="40" transform="rotate(-18 324 328)"/>
+  </g>
+</svg>
