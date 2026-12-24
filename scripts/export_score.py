@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""导出简谱曲谱可编辑稿。旋律为参考稿，需人工校订。"""
+"""导出编曲参考稿与歌词排布稿。旋律段为固定示意模板，与用户输入和生成音频无关。
+
+需要真实乐谱时，用 mureka_client.py transcribe 调 Mureka /v1/song/transcribe
+获取 MusicXML 与 PDF 转谱包。
+"""
 import argparse
 import json
 import re
@@ -14,9 +18,10 @@ def title_line(cfg):
     gender = str(v.get("gender", ""))
     voice = reg if ("童" in reg or "Child" in reg or gender not in ("female", "male")) else f"{reg}（{gender}）"
     return [
-        f"# {cfg.get('title', '未命名曲')} · 简谱",
+        f"# {cfg.get('title', '未命名曲')} · 编曲参考稿",
         "",
-        "> AI 辅助生成简谱，音高与时值需人工校订。",
+        "> 本稿提供元信息、歌词排布与编曲提示。下文旋律段为固定示意模板，与本次输入及生成音频无关，不得当作真实曲谱使用。",
+        "> 需要真实乐谱时用 `mureka_client.py transcribe` 调用 Mureka 音乐转谱接口，获取 MusicXML 与 PDF。",
         "",
         f"- 曲风：{g.get('primary', '')} / {' / '.join(g.get('secondary', []))}",
         f"- 调性：{v.get('key', 'C')} {v.get('kmode', 'Major')}",
@@ -56,9 +61,10 @@ def melody_hint(cfg):
     melody = MELODY_NARROW if narrow else MELODY_FULL
     note = "音域控制在八度内，不使用高音点，适合童声。" if narrow else "每句 4 小节，主歌落音 1 或 5，副歌首音比主歌高 3 至 5 度。"
     return [
-        "## 旋律骨架（示意）",
+        "## 编曲参考骨架（固定示意模板，非真实旋律）",
         "",
-        f"可用音级：{scale}",
+        "以下音符对所有输入固定不变，仅用于观察段落长度与歌词字数排布，不可作为演唱或演奏依据。",
+        f"可用音级参考：{scale}",
         note,
         "一字一音为主，句末长音用延音线。",
         "",
@@ -89,7 +95,9 @@ def main():
         "",
         "## 交付边界",
         "",
-        "本稿为简谱参考稿，非出版级总谱。多乐器分谱、MIDI 或五线谱请转专业制谱工具。",
+        "本稿为编曲参考稿，旋律段为固定示意模板，不代表生成音频的真实音高与时值，也不是出版级总谱。",
+        "真实乐谱请走 Mureka `/v1/song/transcribe`，返回 ZIP 含 .musicxml、.pdf 与带时间戳歌词 JSON。",
+        "多乐器分谱与 MIDI 请走 Mureka `/v1/song/stem` 或专业制谱工具。",
     ]
     text = "\n".join(lines)
     with open(a.out, "w", encoding="utf-8") as f:
