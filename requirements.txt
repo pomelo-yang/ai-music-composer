@@ -1,1 +1,2 @@
-# 脚本仅用 Python 标准库。实际音频生成依赖外部后端或 ChatCut 内置音乐工具。
+# 所有 Python 脚本仅用标准库。实际音频生成依赖 Mureka、ChatCut、豆包、天谱乐、Suno MCP 或 ACE Music 等外部后端。
+# similarity_guard.py 处理 mp3/m4a/ogg/flac 时可选本机 ffmpeg；无 ffmpeg 时仅支持 16-bit PCM WAV。
