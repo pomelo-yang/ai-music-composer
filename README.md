@@ -4,13 +4,13 @@
 
 ## 能力
 
-- 两种输出：完整音乐含演唱，配乐含歌词与简谱曲谱。
+- 两种输出：完整音乐含演唱，配乐含歌词与编曲参考稿。开启 Mureka 转谱后可附真实 MusicXML 与 PDF 乐谱。
 - 曲风覆盖流行、电子、爵士、嘻哈说唱、古典、民谣、R&B、蓝调、乡村、雷鬼、拉丁、金属、世界音乐、民歌、新民族风，支持最多 3 个主曲风融合。
 - 乐器覆盖西式弦乐、木管、铜管、打击、键盘，以及中式吹管、拉弦、弹拨、打击，中西可融合。
 - 声部匹配：女高音、女中音、男高音、男中音、男低音、童声、沙哑摇滚嗓，配合调性与音域。
 - 嘻哈说唱歌词强制积极向上，禁止暴力、毒品、歧视、炫富、性暗示。
-- 原创性预检：提示词规避与用户曲库旋律轮廓粗筛，不承诺全网重合率百分比。
-- 免费渠道清单：列出当前免费且同时支持音频与演唱的平台、效果榜单与授权边界，见 `references/free-platforms.md`。
+- 原创性预检：提示词规避与用户曲库音量包络粗筛，不承诺全网重合率百分比。
+- 免费渠道清单：按个人非商用口径收敛出可免费生成、下载并使用的平台，附排除原因、效果榜单落差与授权边界，见 `references/free-platforms.md`。
 
 ## 安装
 
@@ -25,10 +25,11 @@
 Python 3.10 及以上。脚本只使用标准库。实际音频生成依赖下列后端之一。
 
 - ChatCut 内置音乐工具，环境自带，消耗积分
-- Mureka 官方 API，需 API key
+- Mureka 官方 API，需 API key，已内置一键闭环适配器（歌词、生成、轮询、下载、分轨、真实转谱）
 - 火山引擎豆包音乐 v4.3，需账号与签名凭据
 - Google Lyria 4，需 API key，中文演唱不支持
 - 天谱乐开放平台，需 API key
+- Suno 官方 MCP，OAuth 授权，无需 API key，消耗 Suno 套餐积分
 
 ## 使用
 
@@ -51,11 +52,18 @@ python scripts/similarity_guard.py --config music-brief.json --library <可选�
 python scripts/build_prompt.py --config music-brief.json --out prompts.json
 ```
 
-5. 用户确认后调用后端生成音频。
-6. 配乐模式导出简谱
+5. 用户确认后调用后端。选择 Mureka 一键闭环时，先预览请求体与报价，再复述并等用户确认。
+
+```bash
+python scripts/mureka_client.py run --prompts prompts.json --out-dir ./out
+# 确认后加 --confirm-paid 执行；真实乐谱用 transcribe，分轨用 stem
+```
+
+6. 导出编曲参考稿，或走 Mureka `/v1/song/transcribe` 取真实乐谱
 
 ```bash
 python scripts/export_score.py --config music-brief.json --out score.md
+python scripts/compare_versions.py --base v1/music-brief.json --candidate v2/music-brief.json --out diff.md
 ```
 
 ## 文件结构
@@ -67,16 +75,20 @@ references/instrument-catalog.md 中西乐器全表与意象编曲
 references/vocal-mapping.md   声部与调性匹配
 references/providers.md       后端参数与官方信源
 references/free-platforms.md  免费渠道、效果榜单与授权边界
+references/pay-gate.md        付费与凭据闸门、官方价目速查
+references/qa-checklist.md    试听验收与单变量版本对比
 references/lyric-guide.md     歌词结构与积极内容约束
 references/originality.md     原创性预检口径
-references/score-guide.md     简谱曲谱规则
+references/score-guide.md     真实转谱与编曲参考稿规则
 assets/music-brief.json       输入模板
 assets/icon.svg               技能图标矢量源（双八分音符，无文字）
 assets/icon-512.png           技能图标 512 位图预览
 scripts/match_music.py        模糊需求匹配
-scripts/similarity_guard.py   原创性预检
+scripts/similarity_guard.py   音量包络粗筛
 scripts/build_prompt.py       多后端提示词生成
-scripts/export_score.py       简谱导出
+scripts/mureka_client.py      Mureka 一键闭环适配器
+scripts/export_score.py       编曲参考稿导出
+scripts/compare_versions.py   版本参数 diff
 ```
 
 ## 技能图标
@@ -89,7 +101,7 @@ SkillHub 发布分两步。图标 PNG 不能放进技能包，包内带 PNG 会�
 
 ## 授权边界
 
-本 skill 只提供方式方法。账号注册、订阅付费、API Key 获取、MCP 授权、密钥保管、生成提交与费用承担全部由用户自行完成。skill 不索要账号密码，不代存凭据，不共享账号，不规避平台用量限制。免费渠道清单与效果对比见 `references/free-platforms.md`。
+默认零凭据，只提供方案、提示词、编曲参考稿与渠道选型。用户显式开启一键后端后，账号注册、实名、充值与 API Key 申请仍由用户自行完成；密钥只从环境变量 `MUREKA_API_KEY` 读取，不落盘、不进交付物，付费提交前复述报价并等明确确认。skill 不索要账号密码或密钥明文，不代存凭据，不共享账号，不规避平台用量限制。详见 `references/pay-gate.md` 与 `references/free-platforms.md`。
 
 ## 其他边界
 
