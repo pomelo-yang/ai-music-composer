@@ -66,13 +66,21 @@ def build(cfg):
             "durationSeconds": cfg.get("duration_seconds") if cfg.get("duration_seconds", 0) >= 120 else None,
         },
         "mureka": {
-            "endpoint": "/v1/song/generate" if mode == "full_song" else "/v1/song/easy-generate",
+            "base_url": "https://api.mureka.cn",
+            "lyrics_endpoint": "/v1/lyrics/generate",
+            "lyrics_prompt": cfg.get("title") or core[:200],
+            "endpoint": "/v1/song/generate" if mode == "full_song" else "/v1/instrumental/generate",
+            "poll_endpoint": "/v1/song/query/{task_id}" if mode == "full_song" else "/v1/instrumental/query/{task_id}",
+            "stem_endpoint": "/v1/song/stem",
+            "transcribe_endpoint": "/v1/song/transcribe",
             "lyrics": cfg.get("lyrics", "") if mode == "full_song" else None,
-            "model": "mureka-9.5" if cfg.get("duration_seconds", 0) >= 120 else "auto",
-            "prompt": core[:1024] if mode == "full_song" else core[:2000],
+            # duration 仅 mureka-9.5 支持，取值范围 [120, 300]，指定后不可与 vocal_id/reference_id/melody_id 同用
+            "model": "mureka-9.5" if 120 <= cfg.get("duration_seconds", 0) <= 300 else "auto",
+            "prompt": core[:1024],
             "gender": gender if mode == "full_song" else None,
-            "duration": cfg.get("duration_seconds") if cfg.get("duration_seconds", 0) >= 120 else None,
-            "instrumental": mode == "score",
+            "duration": cfg.get("duration_seconds") if 120 <= cfg.get("duration_seconds", 0) <= 300 else None,
+            "n": 1,
+            "stream": False,
         },
         "volcengine": {
             "ModelVersion": "v4.3",
@@ -89,8 +97,9 @@ def build(cfg):
         },
         "lyria": {
             "model": "lyria-4",
+            "api_version": "v1beta",
             "input": core,
-            "note": "中文演唱不支持，英文演唱可用；apiVersion 必须 v1beta",
+            "note": "lyria-4 为 48kHz、约 45 秒至 5 分钟、$0.10/请求（含每轮编辑），带 SynthID 与 C2PA；中文演唱不支持，英文可用；需要图片输入时改用 lyria-3.5（$0.08/首，约 3 分钟，44.1kHz）",
         },
         "originality": {
             "prompt_guard": original,
