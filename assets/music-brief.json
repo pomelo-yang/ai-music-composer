@@ -1,5 +1,11 @@
 {
   "title": "示例：山雾晨行",
+  "usage": {
+    "commercial": false,
+    "scope": "个人非商用试听与效果参考",
+    "channel": "ACE Music ACE-Step v1.5 XL 免费云端",
+    "license_note": "示例素材不附带商业授权；商业用途请按 references/commercial-platforms.md 选型并重新生成"
+  },
   "output_mode": "score",
   "language": "zh",
   "genre": {
