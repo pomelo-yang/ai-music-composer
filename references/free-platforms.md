@@ -1,6 +1,6 @@
 # 免费可用的音频与演唱生成渠道（个人非商用收敛版）
 
-定位口径。个人学习、试听、家庭娱乐与非营利分享。筛选条件为免费生成、免费下载、允许个人非商用三项同时成立。商用交付、门店播放、品牌宣传、带货视频与付费分发均不在本清单适用范围内。
+定位口径。个人学习、试听、家庭娱乐与非营利分享。筛选条件为免费生成、免费下载、允许个人非商用三项同时成立。商用交付、门店播放、品牌宣传、带货视频与付费分发请转 `references/commercial-platforms.md` 选型；其中 ACE-Step v1.5 XL 与 Stable Audio 具备各自条件下的免费商用许可，按商用清单的条款快照核对。
 
 信息核实日期 2026-12-24。各平台政策变动快，使用前以官网当前页面与登录后的产品内条款为准。默认走零凭据路径，用户显式开启一键后端并自备凭据后，本 skill 可代为提交、轮询与下载，凭据只从环境变量读取，不落盘、不进交付物。付费与凭据闸门见 `references/pay-gate.md`。
 
@@ -10,7 +10,7 @@
 
 | 渠道 | 免费额度 | 下载 | 中文演唱 | 非商用条款要点 | 入口 |
 |---|---|---|---|---|---|
-| ACE Music 的 ACE-Step v1.5 XL | 无限 | MP3 | 是 | 按条款可商用，个人非商用无争议；官方 API 与 MCP 齐备 | acemusic.ai |
+| ACE Music 的 ACE-Step v1.5 XL | 无限 | MP3 | 是 | 按服务条款 4.2 免费即可商用，无需持续订阅；个人非商用无争议；官方 API 与 MCP 齐备 | acemusic.ai |
 | 网易天音 | 免费体验 | 基础 MP3 | 是，含虚拟歌手 | 协议授非商业可撤销许可，平台外商用须另同意 | tianyin.music.163.com |
 | 海绵音乐 | 注册送积分 | 是，带平台标识 | 是，中文优化 | 协议第 9.5 条约定权利与用户共有，大陆限个人非营利，须注明来源并保留标识 | haimian.com |
 | 天工音乐 SkyMusic | 免费档有次数限制 | 是 | 是，含方言 | 非会员输出知识产权独占归天工，仅给个人非商业有限权利 | music.tiangong.cn |
@@ -114,3 +114,5 @@
 - 海绵音乐用户服务协议 https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/music/haimian_terms.html
 - 天工音乐付费会员服务协议 https://static.tiangong.cn/fe/prod/music/vip_service_terms.html
 - Artificial Analysis 音乐榜 https://artificialanalysis.ai/music/leaderboard/vocals
+- 商用渠道选型与证据清单 references/commercial-platforms.md
+- 示例素材非商用说明 assets/samples/README.md
