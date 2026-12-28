@@ -1,5 +1,16 @@
 # 更新说明
 
+## 1.0.5
+
+- 新增可商用渠道选型。新建 `references/commercial-platforms.md`，按免费可商用与付费可商用两档列出 ACE Music ACE-Step v1.5 XL、ACE Music Creator/Artist、Suno Pro/Premier/Platinum、Mureka 付费订阅与 API、Stable Audio 3.0、UdioMusic Studio 年付 Starter/Plus、ElevenLabs Music 与火山引擎豆包音乐大模型 API；补场景矩阵、四项授权判断、商业交付证据清单与官方信源。
+- 生成前确认新增用途与授权一项，明确门店播放、品牌宣传、带货视频、广告与正式发行按商用处理；工作流第 6 步拆成个人非商用与商业交付两轨，默认停在选型层，付费提交仍走 `references/pay-gate.md`。
+- 明确授权快照与水印边界。免费档生成通常不因事后升级获得商用许可，Suno 与 Mureka 的 Remix 输出原则禁商用，商业许可不保证版权登记或独占性，平台水印与深度合成标识不得移除。
+- 新增非商用示例素材。将 AI 创作的《山风寄远.mp3》纳入 `assets/samples/`，附 `assets/samples/README.md`，记录 135 秒、48kHz 立体声、约 192 kbps、mean -18.2 dB、max -1.3 dB、MD5 `9eea94df52070bda483718205905acee`、完整歌词、Style 提示词、复现步骤与官方入口；明确仅作试听与参数参考，不含商业授权。
+- 处理分发包差异。SkillHub 文件类型黑名单包含 `.mp3`，其发布包不带音频文件，仅保留示例说明；完整 MP3 随 GitHub 仓库与 Release 分发。
+- `assets/music-brief.json` 增加可选 `usage` 字段，用于记录用途、渠道与授权边界；`SKILL.md`、`README.md` 与 `references/free-platforms.md` 同步补齐入口与引用。
+- 所有渠道条款、价格与政策标注官方信源，最近核实日期 2026-12-28。
+- 辩证提示。可商用渠道给出的是平台条款下的使用权，与版权登记、独占性或免于第三方权利主张相互独立，付费订阅不自动解决著作权归属问题。授权按生成当时的模型与档位快照判定，免费档生成通常不因事后升级获得商用许可，Suno 与 Mureka 的 Remix 输出原则禁商用，条款与价格随时变动，商业交付前须以生成当日官网条款、订单与下载凭据为准。随包《山风寄远.mp3》限定非商用试听与参数对照，尽管其底层 ACE-Step v1.5 XL 在 ACE Music 条款下允许免费商用，仍不得以该示例文件直接交付门店、品牌或广告客户。水印与深度合成标识不得移除，公共场所播放与分发平台规则另行核对。原创性无法事前承诺全网重合率，商业交付须保留创作记录并做人工审听与必要法务复核。
+
 ## 1.0.4
 
 - 补齐执行闭环。新增 `scripts/mureka_client.py`，仅用 Python 标准库，覆盖歌词生成、歌曲与纯音乐生成、任务轮询、音频下载、分轨与真实转谱。凭据只从环境变量 `MUREKA_API_KEY` 读取，不落盘、不进交付物；所有扣费动作默认 dry-run，须显式 `--confirm-paid` 才提交。已用本地模拟服务完成端到端验证，零扣费、零凭据泄漏。
