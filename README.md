@@ -10,7 +10,8 @@
 - 声部匹配：女高音、女中音、男高音、男中音、男低音、童声、沙哑摇滚嗓，配合调性与音域。
 - 嘻哈说唱歌词强制积极向上，禁止暴力、毒品、歧视、炫富、性暗示。
 - 原创性预检：提示词规避与用户曲库音量包络粗筛，不承诺全网重合率百分比。
-- 免费渠道清单：按个人非商用口径收敛出可免费生成、下载并使用的平台，附排除原因、效果榜单落差与授权边界，见 `references/free-platforms.md`。
+- 双轨渠道选型。个人非商用免费渠道收敛于 `references/free-platforms.md`；可商用渠道按免费可商用与付费可商用两档列出 ACE Music、Suno、Mureka、Stable Audio、Udio、ElevenLabs 与火山引擎豆包音乐，附场景矩阵、授权快照与证据清单，见 `references/commercial-platforms.md`。
+- 非商用试听示例。内置 AI 创作歌曲《山风寄远.mp3》，135 秒，48kHz 立体声，附歌词、Style 提示词、生成步骤与参数记录；仅作试听与参考，不含商业授权，见 `assets/samples/README.md`。
 
 ## 安装
 
@@ -74,15 +75,18 @@ references/genre-catalog.md   曲风全表与融合规则
 references/instrument-catalog.md 中西乐器全表与意象编曲
 references/vocal-mapping.md   声部与调性匹配
 references/providers.md       后端参数与官方信源
-references/free-platforms.md  免费渠道、效果榜单与授权边界
+references/free-platforms.md  个人非商用免费渠道、效果榜单与授权边界
+references/commercial-platforms.md 可商用渠道、场景矩阵、授权快照与证据清单
 references/pay-gate.md        付费与凭据闸门、官方价目速查
 references/qa-checklist.md    试听验收与单变量版本对比
 references/lyric-guide.md     歌词结构与积极内容约束
 references/originality.md     原创性预检口径
 references/score-guide.md     真实转谱与编曲参考稿规则
-assets/music-brief.json       输入模板
+assets/music-brief.json       输入模板，含用途与授权字段
 assets/icon.svg               技能图标矢量源（双八分音符，无文字）
 assets/icon-512.png           技能图标 512 位图预览
+assets/samples/README.md      《山风寄远》非商用示例说明与提示词
+assets/samples/山风寄远.mp3    AI 创作试听示例，非商用，GitHub 版随包分发
 scripts/match_music.py        模糊需求匹配
 scripts/similarity_guard.py   音量包络粗筛
 scripts/build_prompt.py       多后端提示词生成
@@ -101,7 +105,7 @@ SkillHub 发布分两步。图标 PNG 不能放进技能包，包内带 PNG 会�
 
 ## 授权边界
 
-默认零凭据，只提供方案、提示词、编曲参考稿与渠道选型。用户显式开启一键后端后，账号注册、实名、充值与 API Key 申请仍由用户自行完成；密钥只从环境变量 `MUREKA_API_KEY` 读取，不落盘、不进交付物，付费提交前复述报价并等明确确认。skill 不索要账号密码或密钥明文，不代存凭据，不共享账号，不规避平台用量限制。详见 `references/pay-gate.md` 与 `references/free-platforms.md`。
+默认零凭据，只提供方案、提示词、编曲参考稿与渠道选型。用途分个人非商用与商业交付两轨。用户显式开启一键后端后，账号注册、实名、充值与 API Key 申请仍由用户自行完成；密钥只从环境变量 `MUREKA_API_KEY` 读取，不落盘、不进交付物，付费提交前复述报价并等明确确认。skill 不索要账号密码或密钥明文，不代存凭据，不共享账号，不规避平台用量限制。详见 `references/pay-gate.md`、`references/free-platforms.md` 与 `references/commercial-platforms.md`。随包示例《山风寄远》仅作非商用试听，不含商业授权。
 
 ## 其他边界
 
